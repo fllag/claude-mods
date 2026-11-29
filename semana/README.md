@@ -85,7 +85,7 @@ O painel se atualiza a cada `/semana` e a cada 15 minutos enquanto estiver abert
 
 ## App para o Mac
 
-Quer o painel fora do Claude, fixo no Dock e se atualizando sozinho? Veja o [README do app](app/README.md).
+Quer o painel fora do Claude, fixo no Dock e se atualizando sozinho? Use o Canteiro, o app deste mod para o Mac. Como instalar está no [README do app](app/README.md).
 
 ## Quando dá erro
 

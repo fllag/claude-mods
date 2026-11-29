@@ -1,18 +1,27 @@
-// Desenha o ícone do app em PNG 1024 x 1024: uma folha de calendário branca
-// sobre o roxo da Hospedin, com as colunas de tarefas por dia do painel e a
-// de hoje em amarelo. Uso: icone <saida.png>
+// Desenha o ícone do Canteiro em PNG 1024 x 1024: o símbolo da Hospedin em
+// branco sobre o roxo e, embaixo dele, o canteiro da semana, uma coluna de
+// tarefas por dia, com a de hoje em amarelo.
+// Uso: icone <simbolo-branco.png> <saida.png>
 import AppKit
 
 let lado: CGFloat = 1024
 let roxo = NSColor(srgbRed: 0x76 / 255, green: 0x5A / 255, blue: 0xA6 / 255, alpha: 1)
 let amarelo = NSColor(srgbRed: 0xFB / 255, green: 0xDE / 255, blue: 0x64 / 255, alpha: 1)
-let suave = NSColor(srgbRed: 0xEA / 255, green: 0xEF / 255, blue: 0xF6 / 255, alpha: 1)
+
+let argumentos = CommandLine.arguments
+guard argumentos.count == 3, let simbolo = NSImage(contentsOfFile: argumentos[1]),
+  let pixels = simbolo.representations.first, pixels.pixelsHigh > 0
+else {
+  FileHandle.standardError.write(Data("Uso: icone <simbolo-branco.png> <saida.png>\n".utf8))
+  exit(1)
+}
 
 let imagem = NSBitmapImageRep(
   bitmapDataPlanes: nil, pixelsWide: Int(lado), pixelsHigh: Int(lado), bitsPerSample: 8,
   samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
 NSGraphicsContext.saveGraphicsState()
 NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: imagem)
+NSGraphicsContext.current?.imageInterpolation = .high
 
 /// Um retângulo medido de cima para baixo, como no painel.
 func caixa(_ x: CGFloat, _ y: CGFloat, _ l: CGFloat, _ a: CGFloat) -> NSRect {
@@ -23,24 +32,25 @@ func caixa(_ x: CGFloat, _ y: CGFloat, _ l: CGFloat, _ a: CGFloat) -> NSRect {
 roxo.setFill()
 NSBezierPath(roundedRect: caixa(100, 100, 824, 824), xRadius: 185, yRadius: 185).fill()
 
-// A folha e as duas argolas.
-NSColor.white.setFill()
-NSBezierPath(roundedRect: caixa(252, 300, 520, 450), xRadius: 56, yRadius: 56).fill()
-for x in [372, 616] as [CGFloat] {
-  NSBezierPath(roundedRect: caixa(x, 250, 36, 100), xRadius: 18, yRadius: 18).fill()
-}
-suave.setFill()
-NSBezierPath(rect: caixa(252, 392, 520, 6)).fill()
+// O símbolo, na proporção do arquivo oficial.
+let alturaDoSimbolo: CGFloat = 372
+let larguraDoSimbolo = alturaDoSimbolo * CGFloat(pixels.pixelsWide) / CGFloat(pixels.pixelsHigh)
+simbolo.draw(
+  in: caixa(lado / 2 - larguraDoSimbolo / 2, 196, larguraDoSimbolo, alturaDoSimbolo),
+  from: .zero, operation: .sourceOver, fraction: 1)
 
-// Uma coluna por dia, de domingo a sábado; hoje em amarelo.
-let alturas: [CGFloat] = [70, 170, 240, 200, 150, 110, 60]
-let largura: CGFloat = 42, vao: CGFloat = 22, base: CGFloat = 690
-let inicio = lado / 2 - (CGFloat(alturas.count) * largura + CGFloat(alturas.count - 1) * vao) / 2
+// O canteiro: uma coluna por dia, de domingo a sábado, sobre a borda da terra.
+let alturas: [CGFloat] = [56, 112, 168, 140, 100, 76, 44]
+let largura: CGFloat = 44, vao: CGFloat = 22, base: CGFloat = 790
+let total = CGFloat(alturas.count) * largura + CGFloat(alturas.count - 1) * vao
+let inicio = lado / 2 - total / 2
 for (i, altura) in alturas.enumerated() {
-  (i == 3 ? amarelo : roxo).setFill()
+  (i == 3 ? amarelo : NSColor.white).setFill()
   NSBezierPath(roundedRect: caixa(inicio + CGFloat(i) * (largura + vao), base - altura, largura, altura), xRadius: 12, yRadius: 12).fill()
 }
+NSColor.white.setFill()
+NSBezierPath(roundedRect: caixa(inicio - 24, base + 16, total + 48, 16), xRadius: 8, yRadius: 8).fill()
 
 NSGraphicsContext.restoreGraphicsState()
 let png = imagem.representation(using: .png, properties: [:])!
-try! png.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+try! png.write(to: URL(fileURLWithPath: argumentos[2]))

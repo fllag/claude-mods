@@ -1,5 +1,9 @@
-// O app Semana para o Mac: o mesmo painel do /semana numa janela própria, que
-// fica no Dock e se atualiza sozinha a cada 15 minutos, sem o Claude aberto.
+// O Canteiro, o app do mod semana para o Mac: o mesmo painel do /semana numa
+// janela própria, que fica no Dock e se atualiza sozinha a cada 15 minutos,
+// sem o Claude aberto.
+//
+// O app já se chamou Semana. A pasta de dados, o identificador e o nome da
+// janela salva seguem com esse nome, para quem atualiza não perder nada.
 //
 // As reuniões vêm do Calendário do Mac (EventKit), no formato que o mod já
 // entende. O Basecamp é lido pelo buscar.mjs, com as funções do mod, e o
@@ -206,7 +210,7 @@ final class Leitor {
 
   private func rodar(deslocamento: Int, agenda: [String: Any]) -> Result<String, Falha> {
     guard let node else {
-      return .failure(Falha(texto: "Não achei o Node.js. Instale com brew install node e abra o Semana de novo."))
+      return .failure(Falha(texto: "Não achei o Node.js. Instale com brew install node e abra o Canteiro de novo."))
     }
     let processo = Process()
     processo.executableURL = URL(fileURLWithPath: node)
@@ -323,7 +327,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
       contentRect: NSRect(x: 0, y: 0, width: 600, height: 860),
       styleMask: [.titled, .closable, .miniaturizable, .resizable],
       backing: .buffered, defer: false)
-    janela.title = "Semana"
+    janela.title = "Canteiro"
     janela.titlebarAppearsTransparent = true
     janela.backgroundColor = NSColor(name: nil) { aparencia in
       aparencia.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
@@ -405,7 +409,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
       var entrada: [String: Any] = [:]
       var registro: [String] = ["semana \(semanas)"]
       if !ok {
-        entrada["aviso"] = "Não consegui ler o Calendário do Mac. Libere o Semana em Ajustes do Sistema, Privacidade e Segurança, Calendários, e atualize."
+        entrada["aviso"] = "Não consegui ler o Calendário do Mac. Libere o Canteiro em Ajustes do Sistema, Privacidade e Segurança, Calendários, e atualize."
         registro.append("agenda: sem acesso (\(EKEventStore.authorizationStatus(for: .event).rawValue))")
       } else {
         let escolhidas = self.agenda.escolhidas()
@@ -459,15 +463,15 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
     let barra = NSMenu()
 
     let app = NSMenu()
-    app.addItem(withTitle: "Sobre o Semana", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+    app.addItem(withTitle: "Sobre o Canteiro", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
     app.addItem(.separator())
-    app.addItem(withTitle: "Ocultar o Semana", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+    app.addItem(withTitle: "Ocultar o Canteiro", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
     app.addItem(withTitle: "Ocultar Outros", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
       .keyEquivalentModifierMask = [.command, .option]
     app.addItem(withTitle: "Mostrar Tudo", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
     app.addItem(.separator())
-    app.addItem(withTitle: "Encerrar o Semana", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-    adicionar(app, titulo: "Semana", em: barra)
+    app.addItem(withTitle: "Encerrar o Canteiro", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+    adicionar(app, titulo: "Canteiro", em: barra)
 
     let ver = NSMenu(title: "Ver")
     ver.addItem(withTitle: "Atualizar", action: #selector(atualizar), keyEquivalent: "r").target = self
@@ -485,7 +489,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
     janelaMenu.addItem(withTitle: "Minimizar", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
     janelaMenu.addItem(withTitle: "Fechar", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
     janelaMenu.addItem(.separator())
-    janelaMenu.addItem(withTitle: "Semana", action: #selector(mostrarJanela), keyEquivalent: "1").target = self
+    janelaMenu.addItem(withTitle: "Canteiro", action: #selector(mostrarJanela), keyEquivalent: "1").target = self
     adicionar(janelaMenu, titulo: "Janela", em: barra)
 
     NSApp.mainMenu = barra
