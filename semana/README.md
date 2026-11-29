@@ -83,10 +83,6 @@ Dá para ir até 4 semanas para trás e 52 para frente. Fora da semana de hoje n
 
 O painel se atualiza a cada `/semana` e a cada 15 minutos enquanto estiver aberto, sempre na semana que está aberta. `/semana` sozinho volta para a de hoje. No terminal também tem o botão Atualizar. No app desktop o botão não aparece, porque o app ainda não repassa cliques para mods: rode `/semana` de novo.
 
-## App para o Mac
-
-Quer o painel fora do Claude, fixo no Dock e se atualizando sozinho? Use o Canteiro, o app deste mod para o Mac. Como instalar está no [README do app](app/README.md).
-
 ## Quando dá erro
 
 Se uma fonte falhar, o painel mostra a outra e diz o que fazer, em vermelho no rodapé e na resposta do `/semana`.
