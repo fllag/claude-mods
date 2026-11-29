@@ -8,6 +8,12 @@
       "description": "Painel com a sua semana: reuniões do Google Calendar e tarefas do Basecamp num lugar só. Abra com /semana.",
       "source": "./semana",
       "category": "productivity"
+    },
+    {
+      "name": "painel-uso",
+      "description": "Cota do plano, janela de contexto e cache do prompt ao vivo, numa faixa acima do prompt e no painel /uso.",
+      "source": "./painel-uso",
+      "category": "productivity"
     }
   ]
 }

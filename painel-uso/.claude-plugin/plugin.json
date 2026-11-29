@@ -1,0 +1,17 @@
+{
+  "name": "painel-uso",
+  "displayName": "Painel de uso",
+  "version": "0.1.0",
+  "description": "Cota do plano, janela de contexto e cache do prompt ao vivo, numa faixa acima do prompt e no painel /uso. Não precisa de setup.",
+  "author": {
+    "name": "Hospedin"
+  },
+  "keywords": [
+    "hospedin",
+    "uso",
+    "cota",
+    "contexto",
+    "cache"
+  ],
+  "types": "./types/index.d.ts"
+}
