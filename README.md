@@ -27,6 +27,7 @@ Prefere não usar o terminal? Cole isto numa conversa do Claude Code:
 | Mod | O que faz | Precisa de |
 |---|---|---|
 | [`semana`](semana/README.md) | `/semana` abre um painel com as reuniões e as tarefas da semana, o que fazer hoje e quanto da semana passa do seu ritmo. | Google Calendar conectado no claude.ai e CLI do Basecamp autenticada |
+| [`painel-uso`](painel-uso/README.md) | `/uso` abre um painel com a cota do plano, a janela de contexto e o cache do prompt ao vivo. Uma faixa acima do prompt mostra o mesmo em resumo. | Nada |
 
 ## Atualizar
 
