@@ -12,6 +12,7 @@ import {
   lerConversa,
   lerDeslocamento,
   montarSemana,
+  normalizarTarefas,
   precisaAbrir,
   precisaDoHistorico,
   primeiroNome,
@@ -465,6 +466,21 @@ test('sem a linha do tempo, as concluídas contam no dia em que venciam', () => 
   expect(comHistorico.ritmo).toBe(1 / 5)
 
   expect(montarSemana({ ...base, tarefas: [] }).ritmo).toBeNull()
+})
+
+test('a tarefa sem vencimento, com due_on null, fica de fora sem quebrar a ordem', () => {
+  // O Basecamp manda `"due_on": null` quando a tarefa não tem data, como numa concluída sem vencimento.
+  const resposta = {
+    data: [
+      { id: 70, content: 'Comprar café', due_on: '2026-10-14' },
+      { id: 71, content: 'Arrumar a estante', due_on: null },
+      { id: 72, content: 'Ligar para o banco', due_on: '2026-10-12' },
+    ],
+  }
+  expect(normalizarTarefas([resposta]).map(t => [t.id, t.vence])).toEqual([
+    [72, '2026-10-12'],
+    [70, '2026-10-14'],
+  ])
 })
 
 test('o ritmo é a média das últimas 4 semanas, sem as semanas vazias', () => {

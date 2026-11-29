@@ -221,7 +221,7 @@ export function normalizarTarefas(respostas: unknown[]): Tarefa[] {
     const itens = (resposta as { data?: unknown } | null)?.data
     if (!Array.isArray(itens)) continue
     for (const t of itens as TarefaBruta[]) {
-      if (t.id === undefined || t.due_on === undefined || vistas.has(t.id)) continue
+      if (t.id === undefined || t.due_on == null || vistas.has(t.id)) continue
       vistas.set(t.id, {
         id: t.id,
         titulo: (t.content ?? t.title ?? '(sem título)').trim(),
