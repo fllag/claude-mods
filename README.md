@@ -13,20 +13,21 @@ claude plugin marketplace add fllag/claude-mods
 Depois instale o mod que quiser:
 
 ```bash
-claude plugin install semana@hospedin-mods
+claude plugin install nome-do-mod@hospedin-mods
 ```
 
 Feche o Claude Code e abra de novo.
 
 Prefere não usar o terminal? Cole isto numa conversa do Claude Code:
 
-> Adicione o catálogo de mods `fllag/claude-mods` e instale o `semana@hospedin-mods`.
+> Adicione o catálogo de mods `fllag/claude-mods` e instale o `nome-do-mod@hospedin-mods`.
 
 ## Os mods
 
 | Mod | O que faz | Precisa de |
 |---|---|---|
-| [`semana`](semana/README.md) | `/semana` abre um painel com as reuniões e as tarefas da semana, o que fazer hoje e quanto da semana passa do seu ritmo. | Google Calendar conectado no claude.ai e CLI do Basecamp autenticada |
+
+O `semana` foi descontinuado. Se você instalou, tire com `claude plugin uninstall semana@hospedin-mods`.
 
 ## Atualizar
 
@@ -39,7 +40,7 @@ claude plugin marketplace update hospedin-mods
 E o mod:
 
 ```bash
-claude plugin update semana@hospedin-mods
+claude plugin update nome-do-mod@hospedin-mods
 ```
 
 Reinicie o Claude Code depois.
@@ -49,10 +50,10 @@ Reinicie o Claude Code depois.
 Desligue sem desinstalar:
 
 ```bash
-claude plugin disable semana@hospedin-mods
+claude plugin disable nome-do-mod@hospedin-mods
 ```
 
-Avise quem mantém o mod, com a mensagem de erro. Quando sair a correção, atualize e religue com `claude plugin enable semana@hospedin-mods`. Para tirar de vez, `claude plugin uninstall semana@hospedin-mods`.
+Avise quem mantém o mod, com a mensagem de erro. Quando sair a correção, atualize e religue com `claude plugin enable nome-do-mod@hospedin-mods`. Para tirar de vez, `claude plugin uninstall nome-do-mod@hospedin-mods`.
 
 ## Para quem cria mods
 
